@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | TERRA VISTA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    min-height:100vh;
+    background:
+    radial-gradient(ellipse at 50% 20%,#102d55,#030711 70%);
+    color:white;
+    font-family:'Inter',sans-serif;
+    display:flex;
+    flex-direction:column;
+}
+.navbar{
+    padding:25px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.brand{
+    color:white;
+    text-decoration:none;
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:4px;
+}
+.brand span{
+    color:#43aaff;
+}
+.home-link{
+    color:#aabbd1;
+    text-decoration:none;
+    font-size:13px;
+}
+.home-link:hover{
+    color:#48aaff;
+}
+.about-wrapper{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:50px 20px;
+}
+.about-card{
+    width:100%;
+    max-width:850px;
+    padding:60px 45px;
+    text-align:center;
+    border:1px solid #203957;
+    border-radius:18px;
+    background:linear-gradient(140deg,#10223a,#091426);
+    box-shadow:0 20px 70px #087bff18;
+}
+.eyebrow{
+    color:#48aaff;
+    font-size:11px;
+    letter-spacing:4px;
+    font-weight:700;
+}
+h1{
+    font-size:clamp(30px,5vw,48px);
+    margin:22px 0;
+    font-weight:900;
+}
+h1 span{
+    color:#52b5ff;
+}
+.description{
+    color:#aabbd1;
+    font-size:14px;
+    line-height:2;
+    max-width:650px;
+    margin:auto;
+}
+.profile-circle{
+    width:90px;
+    height:90px;
+    margin:35px auto 20px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:linear-gradient(135deg,#0875d9,#36aaff);
+    box-shadow:0 0 35px #168cff55;
+    font-size:28px;
+    font-weight:900;
+}
+.developer-label{
+    color:#54b4ff;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+h2{
+    font-size:24px;
+    margin-bottom:10px;
+}
+.role{
+    color:#96a9c2;
+    font-size:13px;
+}
+.vision{
+    max-width:600px;
+    margin:40px auto 0;
+    padding:25px;
+    border:1px solid #2789d955;
+    border-radius:12px;
+    background:#147edb12;
+}
+.vision small{
+    color:#54b4ff;
+    letter-spacing:3px;
+    font-weight:700;
+}
+.vision p{
+    margin-top:13px;
+    font-size:17px;
+    font-weight:700;
+    line-height:1.7;
+}
+.back-button{
+    display:inline-block;
+    margin-top:35px;
+    padding:13px 27px;
+    border-radius:5px;
+    background:linear-gradient(100deg,#0875d9,#36aaff);
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    transition:.3s;
+}
+.back-button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 25px #168cff66;
+}
+.footer{
+    text-align:center;
+    padding:25px;
+    color:#687d99;
+    font-size:11px;
+    border-top:1px solid #14253a;
+}
+@media(max-width:600px){
+    .about-card{padding:40px 22px}
+    .navbar{padding:20px 5%}
+    .brand{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">TERRA<span> VISTA</span></a>
+    <a href="/" class="home-link">← Back to Home</a>
+</nav>
+
+<main class="about-wrapper">
+    <div class="about-card">
+
+        <div class="eyebrow">GET TO KNOW US</div>
+
+        <h1>About <span>TERRA VISTA</span></h1>
+
+        <p class="description">
+            TERRA VISTA is a Digital Land Intelligence Platform
+            designed to make land exploration smarter and easier.
+            It helps users explore locations, search land survey
+            numbers and understand property information through
+            interactive maps and intelligent technology.
+        </p>
+
+        <div class="profile-circle">AK</div>
+
+        <div class="developer-label">CREATED & DEVELOPED BY</div>
+
+        <h2>Attada Karthik</h2>
+
+        <p class="role">Java Full Stack Developer</p>
+
+        <div class="vision">
+            <small>OUR VISION</small>
+            <p>Every Plot Has a Story. Discover Its Value.</p>
+        </div>
+
+        <a href="/" class="back-button">← BACK TO HOME</a>
+
+    </div>
+</main>
+
+<footer class="footer">
+    © 2026 TERRA VISTA. Digital Land Intelligence Platform.
+</footer>
+
+</body>
+</html>
+```

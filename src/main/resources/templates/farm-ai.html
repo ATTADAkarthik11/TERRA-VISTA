@@ -1,0 +1,1104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra AI | TERRA VISTA</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050b13;
+    --panel: #0c1723;
+    --panel2: #101f2d;
+    --green: #65e6a0;
+    --cyan: #50d9e8;
+    --text: #eff8ff;
+    --muted: #91a4b5;
+    --border: rgba(145,190,210,.13);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(34,130,120,.10), transparent 35%),
+        radial-gradient(circle at 85% 40%, rgba(37,120,170,.10), transparent 35%);
+    z-index: -1;
+}
+
+.navbar {
+    background: rgba(5,11,19,.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 0;
+}
+
+.navbar-brand {
+    color: white;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.nav-link {
+    color: #aebfce;
+    margin-left: 22px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link.active { color: var(--green); }
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 50%, rgba(30,125,135,.16), transparent 40%),
+        linear-gradient(110deg, #050b13 35%, #081723 100%);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .17;
+    background-image:
+        linear-gradient(rgba(110,190,200,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110,190,200,.12) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.eyebrow {
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #a8bac9;
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 510px;
+}
+
+.btn-glow {
+    background: linear-gradient(110deg, var(--green), var(--cyan));
+    color: #06121a;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+    transition: .3s;
+}
+
+.btn-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(80,220,170,.2);
+    color: #06121a;
+}
+
+.hero-visual {
+    height: 480px;
+    position: relative;
+    z-index: 2;
+}
+
+#aiCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.ai-status {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 17px;
+    border: 1px solid rgba(101,230,160,.25);
+    border-radius: 30px;
+    background: rgba(8,25,30,.8);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 12px var(--green);
+}
+
+.main-section { padding: 85px 0; }
+
+.section-title {
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.panel {
+    height: 100%;
+    padding: 28px;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #101e2b, #09141f);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+.panel-heading {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.form-label {
+    color: #c4d3df;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-control,
+.form-select {
+    background: #07121d;
+    border: 1px solid #25394a;
+    color: white;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #07121d;
+    color: white;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(101,230,160,.10);
+}
+
+.form-select option { background: #101e2b; }
+
+.form-control::placeholder { color: #718697; }
+
+.btn-submit {
+    background: linear-gradient(100deg, var(--green), var(--cyan));
+    color: #06121a;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.btn-submit:hover {
+    filter: brightness(1.1);
+}
+
+.btn-submit:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.chat-panel {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 660px;
+}
+
+.chat-header {
+    padding: 20px 23px;
+    background: linear-gradient(110deg, #122b34, #102333);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.assistant-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.assistant-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    display: grid;
+    place-items: center;
+    color: #07151b;
+    font-size: 21px;
+    box-shadow: 0 0 22px rgba(80,220,180,.15);
+}
+
+.assistant-info h5 {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.assistant-info small {
+    color: var(--green);
+    font-size: 10px;
+}
+
+.online-label {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.chat-messages {
+    flex: 1;
+    min-height: 390px;
+    max-height: 490px;
+    overflow-y: auto;
+    padding: 22px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(37,105,120,.07), transparent 45%),
+        #08131e;
+}
+
+.chat-messages::-webkit-scrollbar { width: 5px; }
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #294454;
+    border-radius: 10px;
+}
+
+.message {
+    padding: 13px 16px;
+    border-radius: 14px;
+    max-width: 88%;
+    margin-bottom: 15px;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: #142b35;
+    border: 1px solid rgba(100,200,190,.12);
+    color: #e0f0f2;
+    border-bottom-left-radius: 3px;
+}
+
+.user-message {
+    background: linear-gradient(120deg, #176d58, #166b79);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+.typing {
+    color: var(--green);
+    letter-spacing: 2px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .35; }
+}
+
+.chat-input-area {
+    padding: 17px;
+    border-top: 1px solid var(--border);
+    background: #0c1a27;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input { flex: 1; min-width: 0; }
+
+.send-btn {
+    width: 48px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    color: #06151c;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.send-btn:disabled { opacity: .5; }
+
+.notice {
+    color: #748a9b;
+    font-size: 10px;
+    margin-top: 11px;
+    line-height: 1.6;
+}
+
+.feature-card {
+    height: 100%;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #11212e, #09141f);
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(101,230,160,.35);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(101,230,160,.10);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.feature-card h5 {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+footer {
+    background: #030910;
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    color: #718494;
+    font-size: 11px;
+}
+
+@media(max-width:991px) {
+    .hero-visual { height: 390px; }
+}
+
+@media(max-width:768px) {
+    .hero { padding: 75px 0 35px; }
+    .hero-visual { height: 340px; }
+    .main-section { padding: 55px 0; }
+    .panel { padding: 20px; }
+    .chat-panel { min-height: 590px; }
+    .navbar .nav-link { margin-left: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+    <a class="navbar-brand" href="/">TERRA VISTA<span style="color:#65e6a0">.</span></a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/explorer">Land Explorer</a>
+            <a class="nav-link active" href="/farm-ai">AI Assistant</a>
+        </div>
+    </div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<div class="row align-items-center">
+
+    <div class="col-lg-6">
+        <div class="hero-content">
+            <div class="eyebrow">TERRA VISTA INTELLIGENCE SYSTEM</div>
+
+            <h1>
+                Intelligence for<br>
+                <span>Every Acre.</span>
+            </h1>
+
+            <p>
+                Meet your intelligent farming companion.
+                Discover smarter crop strategies, understand soil conditions
+                and explore better agricultural decisions with AI.
+            </p>
+
+            <a href="#farm-planner" class="btn-glow mt-3">
+                Explore AI Assistant →
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="hero-visual">
+            <canvas id="aiCanvas"></canvas>
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                TERRA AI SYSTEM ONLINE
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+</section>
+
+<section class="main-section" id="farm-planner">
+<div class="container">
+
+    <div class="mb-5">
+        <div class="eyebrow">PERSONALIZED FARM INTELLIGENCE</div>
+        <h2 class="section-title mt-3">Your Farm. Your Data. Smarter Decisions.</h2>
+        <p class="section-subtitle">
+            Provide your farm details and let Terra AI help you explore a farming plan.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-5">
+            <div class="panel">
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="assistant-avatar">🌱</div>
+                    <div>
+                        <div class="panel-heading">Farm Information</div>
+                        <small style="color:var(--muted);font-size:11px">Tell us about your land</small>
+                    </div>
+                </div>
+
+                <form id="farmForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">LAND AREA (ACRES)</label>
+                        <input type="number" id="landArea" class="form-control"
+                               placeholder="Example: 2.5" min="0.1" step="0.1" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">CROP SELECTION</label>
+                        <select id="crop" class="form-select" required>
+                            <option value="">Select your crop</option>
+                            <option value="Rice">Rice / Paddy</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Groundnut">Groundnut</option>
+                            <option value="Chilli">Chilli</option>
+                            <option value="Tomato">Tomato</option>
+                            <option value="Vegetables">Other Vegetables</option>
+                            <option value="Pulses">Pulses</option>
+                            <option value="Other">Other Crop</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">SOIL TYPE</label>
+                        <select id="soil" class="form-select" required>
+                            <option value="">Select soil type</option>
+                            <option>Red Soil</option>
+                            <option>Black Soil</option>
+                            <option>Alluvial Soil</option>
+                            <option>Sandy Soil</option>
+                            <option>Clay Soil</option>
+                            <option>Not Sure</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">WATER AVAILABILITY</label>
+                        <select id="water" class="form-select" required>
+                            <option value="">Select availability</option>
+                            <option>Good - Regular Water</option>
+                            <option>Medium - Limited Water</option>
+                            <option>Low - Rain Dependent</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">FARMING SEASON</label>
+                        <select id="season" class="form-select" required>
+                            <option value="">Select season</option>
+                            <option>Kharif</option>
+                            <option>Rabi</option>
+                            <option>Summer</option>
+                            <option>Not Sure</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="planButton" class="btn-submit w-100">
+                        Generate AI Farm Plan →
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="panel chat-panel">
+
+                <div class="chat-header">
+                    <div class="assistant-info">
+                        <div class="assistant-avatar">✦</div>
+                        <div>
+                            <h5>Terra Intelligence</h5>
+                            <small>Gemini AI • Farming Assistant</small>
+                        </div>
+                    </div>
+
+                    <div class="online-label">
+                        <span class="status-dot"></span> ONLINE
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        Namaste Farmer! 👋
+
+                        I am Terra AI, your intelligent farming assistant.
+
+                        I can help you with:
+                        🌾 Crop selection and planning
+                        🌱 Seed and soil guidance
+                        💧 Irrigation strategies
+                        🧪 Fertilizer information
+
+                        Tell me about your farm or ask me anything!
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" class="form-control"
+                               placeholder="Ask Terra AI anything about farming...">
+
+                        <button class="send-btn" id="sendButton"
+                                type="button" onclick="sendMessage()">➤</button>
+                    </div>
+
+                    <div class="notice">
+                        AI responses are informational. Confirm important agricultural
+                        decisions with a qualified local agricultural expert.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<section class="main-section pt-0">
+<div class="container">
+
+    <div class="mb-4">
+        <div class="eyebrow">INTELLIGENT AGRICULTURE</div>
+        <h2 class="section-title mt-3">What Terra AI Can Help With</h2>
+        <p class="section-subtitle">Explore intelligent support for your farming journey.</p>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-3 col-6">
+            <div class="feature-card">
+                <div class="feature-icon">🌾</div>
+                <h5>Crop Intelligence</h5>
+                <p>Explore crop options based on your land and farming conditions.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h5>Seed Guidance</h5>
+                <p>Understand seed selection and sowing requirements.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="feature-card">
+                <div class="feature-icon">💧</div>
+                <h5>Water Intelligence</h5>
+                <p>Explore irrigation methods and efficient water management.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="feature-card">
+                <div class="feature-icon">🧪</div>
+                <h5>Soil & Nutrition</h5>
+                <p>Learn about soil nutrients and crop nutrition planning.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<footer>
+<div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span>© 2026 TERRA VISTA. All Rights Reserved.</span>
+    <span>Every Plot Has a Story. Discover Its Value.</span>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script>
+/* 3D TERRA AI ASSISTANT */
+
+(function () {
+
+    const canvas = document.getElementById("aiCanvas");
+
+    if (!window.THREE || !canvas) return;
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        38,
+        canvas.clientWidth / canvas.clientHeight,
+        0.1,
+        100
+    );
+
+    camera.position.set(0, 0, 8);
+
+    const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+    const mainLight = new THREE.PointLight(0x65e6a0, 45);
+    mainLight.position.set(3, 3, 5);
+    scene.add(mainLight);
+
+    const blueLight = new THREE.PointLight(0x50d9e8, 35);
+    blueLight.position.set(-3, -2, 4);
+    scene.add(blueLight);
+
+    const assistant = new THREE.Group();
+    scene.add(assistant);
+
+    const shellMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x173b43,
+        metalness: 0.65,
+        roughness: 0.23,
+        emissive: 0x09252c,
+        emissiveIntensity: 0.8
+    });
+
+    const faceMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x071720,
+        metalness: 0.35,
+        roughness: 0.25
+    });
+
+    const eyeMaterial = new THREE.MeshBasicMaterial({
+        color: 0x65e6a0
+    });
+
+    const head = new THREE.Mesh(
+        new THREE.SphereGeometry(1.05, 48, 48),
+        shellMaterial
+    );
+
+    head.scale.set(1, 0.92, 0.78);
+    assistant.add(head);
+
+    const face = new THREE.Mesh(
+        new THREE.SphereGeometry(0.86, 40, 40),
+        faceMaterial
+    );
+
+    face.scale.set(1, 0.78, 0.40);
+    face.position.set(0, -0.04, 0.47);
+    assistant.add(face);
+
+    function addEye(x) {
+        const eye = new THREE.Mesh(
+            new THREE.SphereGeometry(0.105, 24, 24),
+            eyeMaterial
+        );
+
+        eye.position.set(x, 0.06, 0.84);
+        eye.scale.set(1.3, 0.65, 0.45);
+        assistant.add(eye);
+    }
+
+    addEye(-0.34);
+    addEye(0.34);
+
+    const mouth = new THREE.Mesh(
+        new THREE.TorusGeometry(0.16, 0.018, 8, 40, Math.PI),
+        new THREE.MeshBasicMaterial({ color: 0x50d9e8 })
+    );
+
+    mouth.position.set(0, -0.29, 0.83);
+    mouth.rotation.z = Math.PI;
+    assistant.add(mouth);
+
+    const antenna = new THREE.Group();
+    antenna.position.set(0, 0.94, 0);
+    assistant.add(antenna);
+
+    const antennaStem = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.025, 0.025, 0.34, 12),
+        shellMaterial
+    );
+
+    antennaStem.position.y = 0.16;
+    antenna.add(antennaStem);
+
+    const antennaLight = new THREE.Mesh(
+        new THREE.SphereGeometry(0.09, 20, 20),
+        new THREE.MeshBasicMaterial({ color: 0x65e6a0 })
+    );
+
+    antennaLight.position.y = 0.36;
+    antenna.add(antennaLight);
+
+    function addEar(x) {
+        const ear = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.24, 0.24, 0.16, 32),
+            shellMaterial
+        );
+
+        ear.rotation.z = Math.PI / 2;
+        ear.position.set(x, 0, 0);
+        assistant.add(ear);
+
+        const light = new THREE.Mesh(
+            new THREE.TorusGeometry(0.15, 0.025, 8, 32),
+            new THREE.MeshBasicMaterial({ color: 0x50d9e8 })
+        );
+
+        light.position.set(x * 1.12, 0, 0);
+        light.rotation.y = Math.PI / 2;
+        assistant.add(light);
+    }
+
+    addEar(-1.03);
+    addEar(1.03);
+
+    const body = new THREE.Mesh(
+        new THREE.SphereGeometry(0.78, 40, 40),
+        shellMaterial
+    );
+
+    body.scale.set(0.82, 0.85, 0.55);
+    body.position.y = -1.25;
+    assistant.add(body);
+
+    const chestLight = new THREE.Mesh(
+        new THREE.TorusGeometry(0.19, 0.035, 10, 36),
+        new THREE.MeshBasicMaterial({ color: 0x65e6a0 })
+    );
+
+    chestLight.position.set(0, -1.2, 0.43);
+    assistant.add(chestLight);
+
+    const ringMaterial = new THREE.MeshBasicMaterial({
+        color: 0x50d9e8,
+        transparent: true,
+        opacity: 0.55
+    });
+
+    const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(1.65, 0.012, 8, 120),
+        ringMaterial
+    );
+
+    ring1.rotation.x = 1.15;
+    ring1.rotation.y = 0.3;
+    assistant.add(ring1);
+
+    const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(1.9, 0.009, 8, 120),
+        new THREE.MeshBasicMaterial({
+            color: 0x65e6a0,
+            transparent: true,
+            opacity: 0.38
+        })
+    );
+
+    ring2.rotation.x = 0.5;
+    ring2.rotation.y = 1.2;
+    assistant.add(ring2);
+
+    const particles = new THREE.Group();
+    scene.add(particles);
+
+    for (let i = 0; i < 100; i++) {
+
+        const dot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.018 + Math.random() * 0.025, 8, 8),
+            new THREE.MeshBasicMaterial({
+                color: i % 2 === 0 ? 0x65e6a0 : 0x50d9e8,
+                transparent: true,
+                opacity: 0.65
+            })
+        );
+
+        dot.position.set(
+            (Math.random() - 0.5) * 8,
+            (Math.random() - 0.5) * 6,
+            (Math.random() - 0.5) * 3
+        );
+
+        particles.add(dot);
+    }
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+
+        requestAnimationFrame(animate);
+
+        const t = clock.getElapsedTime();
+
+        assistant.position.y = Math.sin(t * 1.1) * 0.12;
+
+        assistant.rotation.y = Math.sin(t * 0.45) * 0.23;
+        assistant.rotation.x = Math.sin(t * 0.6) * 0.045;
+
+        ring1.rotation.z += 0.003;
+        ring2.rotation.z -= 0.002;
+
+        antennaLight.scale.setScalar(1 + Math.sin(t * 4) * 0.16);
+
+        particles.children.forEach((dot, i) => {
+            dot.position.y += Math.sin(t + i) * 0.0007;
+        });
+
+        renderer.render(scene, camera);
+    }
+
+    function resize() {
+
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+
+        if (!width || !height) return;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+    }
+
+    window.addEventListener("resize", resize);
+
+    animate();
+
+})();
+
+
+/* EXISTING GEMINI CHAT FUNCTIONALITY */
+
+const chatMessages = document.getElementById("chatMessages");
+
+function addMessage(message, type) {
+
+    const div = document.createElement("div");
+
+    div.className = "message " + type;
+    div.textContent = message;
+
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+async function askTerraAI(question) {
+
+    addMessage(question, "user-message");
+
+    const loading = document.createElement("div");
+
+    loading.className = "message bot-message typing";
+    loading.textContent = "Terra AI is thinking...";
+
+    chatMessages.appendChild(loading);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    document.getElementById("sendButton").disabled = true;
+    document.getElementById("planButton").disabled = true;
+
+    try {
+
+        const response = await fetch("/api/farm-ai/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: question
+            })
+        });
+
+        const data = await response.json();
+
+        loading.remove();
+
+        if (!response.ok) {
+
+            addMessage(
+                data.error || "AI service error. Please try again.",
+                "bot-message"
+            );
+
+            return;
+        }
+
+        addMessage(data.answer, "bot-message");
+
+    } catch (error) {
+
+        loading.remove();
+
+        addMessage(
+            "Unable to connect to Terra AI. Please try again.",
+            "bot-message"
+        );
+
+    } finally {
+
+        document.getElementById("sendButton").disabled = false;
+        document.getElementById("planButton").disabled = false;
+    }
+}
+
+
+document.getElementById("farmForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const area = document.getElementById("landArea").value;
+    const crop = document.getElementById("crop").value;
+    const soil = document.getElementById("soil").value;
+    const water = document.getElementById("water").value;
+    const season = document.getElementById("season").value;
+
+    const question =
+        "Please create a farming plan for my farm in India.\n" +
+        "Land area: " + area + " acres.\n" +
+        "Crop: " + crop + ".\n" +
+        "Soil type: " + soil + ".\n" +
+        "Water availability: " + water + ".\n" +
+        "Farming season: " + season + ".\n" +
+        "Suggest suitable seed selection, soil nutrient planning, irrigation, " +
+        "crop care and seasonal guidance. Explain what information is uncertain. " +
+        "Do not invent pesticide doses or unsupported product recommendations.";
+
+    askTerraAI(question);
+});
+
+
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+
+    const question = input.value.trim();
+
+    if (question === "") return;
+
+    input.value = "";
+
+    askTerraAI(question);
+}
+
+
+document.getElementById("chatInput").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERRA VISTA | Digital Land Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    background:#030711;
+    color:#fff;
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+.navbar{
+    position:absolute;top:0;left:0;width:100%;
+    z-index:10;padding:25px 7%;
+    display:flex;align-items:center;justify-content:space-between;
+    background:transparent;
+}
+.brand{
+    color:white;text-decoration:none;
+    font-size:23px;font-weight:900;letter-spacing:4px;
+}
+.brand span{color:#43aaff}
+.nav-links{display:flex;gap:35px}
+.nav-links a{
+    color:#aabbd1;text-decoration:none;
+    font-size:13px;transition:.3s;
+}
+.nav-links a:hover{color:#48aaff}
+.hero{
+    min-height:850px;height:100vh;max-height:1050px;
+    position:relative;overflow:hidden;
+    display:flex;justify-content:center;
+    text-align:center;
+    background:
+    radial-gradient(ellipse at 50% 90%,#102d55 0%,#07152c 35%,#030711 75%);
+}
+.stars{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 100%),
+    radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 85% 55%,#7dbdff 50%,transparent 100%),
+    radial-gradient(1px 1px at 40% 60%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 10% 75%,#fff 50%,transparent 100%);
+    background-size:250px 220px;
+    opacity:.5;
+}
+.hero-content{
+    position:relative;z-index:3;
+    padding:145px 20px 0;
+}
+.eyebrow{
+    color:#54b4ff;font-size:11px;
+    letter-spacing:5px;font-weight:700;
+    margin-bottom:25px;
+}
+.hero h1{
+    font-size:clamp(45px,7vw,88px);
+    font-weight:900;letter-spacing:5px;
+    line-height:1.1;
+}
+.hero h1 span{
+    color:#52b5ff;
+    text-shadow:0 0 35px #168cff66;
+}
+.hero-content p{
+    color:#aabbd1;font-size:15px;
+    line-height:1.8;margin:22px auto;
+    max-width:570px;
+}
+.hero-button{
+    display:inline-block;margin-top:12px;
+    padding:14px 30px;border-radius:5px;
+    color:#fff;text-decoration:none;
+    background:linear-gradient(100deg,#0875d9,#36aaff);
+    font-size:13px;font-weight:700;
+    box-shadow:0 0 25px #168cff44;
+    transition:.3s;
+}
+.hero-button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 35px #168cff88;color:white;
+}
+#earth-container{
+    position:absolute;
+    width:min(850px,110vw);
+    height:min(850px,110vw);
+    left:50%;bottom:-440px;
+    transform:translateX(-50%);
+    z-index:1;
+}
+#earth-container canvas{width:100%;height:100%;display:block}
+.earth-glow{
+    position:absolute;bottom:-390px;left:50%;
+    transform:translateX(-50%);
+    width:750px;height:450px;
+    border-radius:50%;
+    background:#087bff;
+    filter:blur(110px);opacity:.13;
+    pointer-events:none;
+}
+.satellite{
+    position:absolute;z-index:4;
+    right:12%;top:43%;
+    width:105px;height:75px;
+    animation:float 5s ease-in-out infinite;
+}
+.satellite svg{width:100%;height:100%;overflow:visible}
+.signal{
+    position:absolute;right:70px;top:70px;
+    width:200px;height:140px;
+    border-right:1px solid #56b8ff88;
+    border-bottom:1px solid #56b8ff55;
+    transform:skew(-35deg) rotate(-25deg);
+    opacity:.45;filter:drop-shadow(0 0 5px #42aaff);
+}
+.signal:before,.signal:after{
+    content:"";position:absolute;
+    border-right:1px solid #56b8ff77;
+    border-bottom:1px solid #56b8ff44;
+    inset:20px;
+}
+.signal:after{inset:40px}
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(-8deg)}
+    50%{transform:translateY(-18px) rotate(-3deg)}
+}
+.scroll-indicator{
+    position:absolute;bottom:28px;left:50%;
+    transform:translateX(-50%);
+    color:#7792b4;font-size:10px;
+    letter-spacing:3px;z-index:5;
+}
+.scroll-indicator span{
+    display:block;margin:12px auto 0;
+    width:1px;height:30px;background:#4daaff;
+}
+.features{
+    position:relative;z-index:2;
+    padding:100px 8%;
+    background:linear-gradient(180deg,#050b18,#081426);
+}
+.section-heading{text-align:center;margin-bottom:55px}
+.section-heading small{
+    color:#48aaff;letter-spacing:4px;font-size:11px;
+}
+.section-heading h2{
+    font-size:clamp(28px,4vw,43px);
+    margin-top:17px;font-weight:800;
+}
+.section-heading p{
+    color:#899bb5;font-size:14px;
+    margin-top:15px;line-height:1.8;
+}
+.feature-grid{
+    max-width:1050px;margin:auto;
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:28px;
+}
+.feature-card{
+    min-height:290px;padding:35px;
+    position:relative;overflow:hidden;
+    border:1px solid #203957;
+    border-radius:14px;
+    background:linear-gradient(140deg,#10223a,#091426);
+    text-decoration:none;color:white;
+    transition:.4s;
+}
+.feature-card:hover{
+    transform:translateY(-9px);
+    border-color:#319dff;
+    box-shadow:0 15px 50px #087bff20;
+    color:white;
+}
+.card-icon{
+    width:55px;height:55px;
+    border-radius:12px;
+    display:grid;place-items:center;
+    font-size:25px;
+    background:#147edb22;
+    border:1px solid #2789d955;
+    margin-bottom:28px;
+}
+.feature-card h3{font-size:23px;margin-bottom:13px}
+.feature-card p{
+    color:#96a9c2;font-size:13px;
+    line-height:1.8;max-width:390px;
+}
+.card-link{
+    display:inline-block;margin-top:25px;
+    color:#54b4ff;font-size:12px;font-weight:700;
+    letter-spacing:1px;
+}
+.footer{
+    background:#030711;text-align:center;
+    padding:30px;color:#687d99;font-size:11px;
+    border-top:1px solid #14253a;
+}
+@media(max-width:768px){
+    .navbar{padding:20px 5%}
+    .brand{font-size:18px}
+    .nav-links{gap:15px}
+    .nav-links a{font-size:11px}
+    .hero{min-height:760px}
+    .hero-content{padding-top:160px}
+    #earth-container{bottom:-300px}
+    .satellite{right:5%;top:52%;width:65px}
+    .signal{display:none}
+    .feature-grid{grid-template-columns:1fr}
+    .features{padding:75px 6%}
+}
+@media(max-width:420px){
+    .nav-links{gap:10px}
+    .nav-links a{font-size:10px}
+    .brand{font-size:15px;letter-spacing:2px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">TERRA<span> VISTA</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#features">Explore</a>
+        <a href="/explorer">Land Search</a>
+        <a href="/about">About</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="stars"></div>
+
+    <div class="hero-content">
+        <div class="eyebrow">THE FUTURE OF LAND INTELLIGENCE</div>
+        <h1>TERRA <span>VISTA</span></h1>
+        <p>
+            Explore the world of land intelligence.
+            Discover locations, understand properties
+            and experience your land in a new dimension.
+        </p>
+        <a href="#features" class="hero-button">EXPLORE THE PLATFORM &nbsp; →</a>
+    </div>
+
+    <div class="earth-glow"></div>
+    <div id="earth-container"></div>
+
+    <div class="satellite">
+        <div class="signal"></div>
+        <svg viewBox="0 0 120 85" fill="none">
+            <rect x="43" y="25" width="34" height="34" rx="5" fill="#a8c9e9" stroke="#e1f3ff" stroke-width="2"/>
+            <rect x="48" y="30" width="24" height="24" rx="2" fill="#153b64"/>
+            <path d="M60 30V54M48 42H72" stroke="#56baff" stroke-width="2"/>
+            <rect x="2" y="32" width="35" height="20" fill="#124c85" stroke="#64bdff"/>
+            <path d="M8 32V52M17 32V52M26 32V52M2 42H37" stroke="#64bdff"/>
+            <rect x="83" y="32" width="35" height="20" fill="#124c85" stroke="#64bdff"/>
+            <path d="M89 32V52M98 32V52M107 32V52M83 42H118" stroke="#64bdff"/>
+            <path d="M60 25L60 12M55 12Q60 3 65 12" stroke="#c2e7ff" stroke-width="2"/>
+            <circle cx="60" cy="11" r="3" fill="#54baff"/>
+        </svg>
+    </div>
+
+    <div class="scroll-indicator">
+        SCROLL TO DISCOVER
+        <span></span>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="section-heading">
+        <small>DISCOVER TERRA VISTA</small>
+        <h2>Intelligence Beyond Boundaries</h2>
+        <p>
+            Two powerful experiences. One intelligent platform.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <a href="/explorer" class="feature-card">
+            <div class="card-icon">🌍</div>
+            <h3>Land Search</h3>
+            <p>
+                Explore land locations, select districts and villages,
+                search survey numbers and discover available property
+                information through an interactive map.
+            </p>
+            <span class="card-link">EXPLORE LAND →</span>
+        </a>
+
+        <a href="/farm-ai" class="feature-card">
+            <div class="card-icon">🤖</div>
+            <h3>AI Assistant</h3>
+            <p>
+                Experience intelligent farming assistance.
+                Get crop suggestions and farming guidance
+                through the Terra Vista AI assistant.
+            </p>
+            <span class="card-link">MEET YOUR AI ASSISTANT →</span>
+        </a>
+
+    </div>
+</section>
+
+<footer class="footer">
+    © 2026 TERRA VISTA. Digital Land Intelligence Platform.
+    <br><br>
+    Demo property information — not official government land records.
+</footer>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const container = document.getElementById('earth-container');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+    38,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    1000
+);
+camera.position.z = 3.2;
+
+const renderer = new THREE.WebGLRenderer({
+    antialias:true,
+    alpha:true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(container.clientWidth,container.clientHeight);
+container.appendChild(renderer.domElement);
+
+const earthGroup = new THREE.Group();
+scene.add(earthGroup);
+
+const loader = new THREE.TextureLoader();
+
+const earthTexture = loader.load(
+    'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg'
+);
+
+const earth = new THREE.Mesh(
+    new THREE.SphereGeometry(1,64,64),
+    new THREE.MeshPhongMaterial({
+        map:earthTexture,
+        shininess:15
+    })
+);
+
+earthGroup.add(earth);
+
+const atmosphere = new THREE.Mesh(
+    new THREE.SphereGeometry(1.045,64,64),
+    new THREE.MeshBasicMaterial({
+        color:0x168cff,
+        side:THREE.BackSide,
+        transparent:true,
+        opacity:0.18
+    })
+);
+earthGroup.add(atmosphere);
+
+const light = new THREE.DirectionalLight(0xffffff,2.2);
+light.position.set(3,2,4);
+scene.add(light);
+
+scene.add(new THREE.AmbientLight(0x7899cc,1.1));
+
+const starsGeometry = new THREE.BufferGeometry();
+const starPositions = [];
+
+for(let i=0;i<700;i++){
+    starPositions.push(
+        (Math.random()-0.5)*20,
+        (Math.random()-0.5)*20,
+        (Math.random()-0.5)*15
+    );
+}
+
+starsGeometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(starPositions,3)
+);
+
+const stars = new THREE.Points(
+    starsGeometry,
+    new THREE.PointsMaterial({
+        color:0xffffff,
+        size:0.018,
+        transparent:true,
+        opacity:0.7
+    })
+);
+
+scene.add(stars);
+
+function animate(){
+    requestAnimationFrame(animate);
+
+    earth.rotation.y += 0.0008;
+    atmosphere.rotation.y += 0.0008;
+    stars.rotation.y += 0.00003;
+
+    renderer.render(scene,camera);
+}
+
+animate();
+
+window.addEventListener('resize',()=>{
+    const width=container.clientWidth;
+    const height=container.clientHeight;
+
+    camera.aspect=width/height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width,height);
+});
+</script>
+
+</body>
+</html>

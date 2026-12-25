@@ -1,0 +1,1762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land Explorer | TERRA VISTA</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #07111b;
+    --panel: #0d1b27;
+    --panel2: #122431;
+    --green: #79dca2;
+    --cyan: #54c9df;
+    --text: #eef5f8;
+    --muted: #91a5b2;
+    --border: rgba(150,190,205,.15);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 75% 20%, rgba(45,125,135,.09), transparent 35%),
+        radial-gradient(circle at 10% 80%, rgba(65,145,105,.06), transparent 35%);
+}
+
+.navbar {
+    background: rgba(7,17,27,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 0;
+}
+
+.brand {
+    text-decoration: none;
+    color: white;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.brand span { color: var(--cyan); }
+
+.nav-link {
+    color: #aebdc8;
+    margin-left: 25px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link.active { color: var(--green); }
+
+.hero {
+    position: relative;
+    min-height: 650px;
+    padding: 55px 0 45px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 45%, rgba(33,103,110,.16), transparent 43%),
+        linear-gradient(115deg, #07111b, #0b1a25);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(120,180,190,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120,180,190,.12) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(39px, 5vw, 63px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    font-weight: 900;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero-description {
+    color: #a6b7c1;
+    max-width: 450px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.search-panel {
+    position: relative;
+    margin-top: 30px;
+    max-width: 490px;
+    padding: 23px;
+    border: 1px solid rgba(105,195,190,.22);
+    border-radius: 15px;
+    background: rgba(11,28,39,.88);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 55px rgba(0,0,0,.22);
+}
+
+.search-heading {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.form-label {
+    color: #c3d0d7;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-control,
+.form-select {
+    background: #091722;
+    color: white;
+    border: 1px solid #29414e;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-size: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #091722;
+    color: white;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(121,220,162,.08);
+}
+
+.form-select option { background: #102431; }
+
+.form-control::placeholder { color: #718894; }
+
+.form-select:disabled,
+.form-control:disabled {
+    background: #111e29;
+    color: #738692;
+    opacity: .7;
+}
+
+.btn-search {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(100deg, #77dca0, #61c9cf);
+    color: #07171b;
+    font-size: 12px;
+    font-weight: 900;
+    transition: .25s;
+}
+
+.btn-search:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.btn-search:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.message {
+    color: #9eb1bb;
+    font-size: 11px;
+    margin-top: 12px;
+    min-height: 17px;
+}
+
+.visual-area {
+    height: 520px;
+    position: relative;
+    z-index: 1;
+}
+
+#landCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.visual-label {
+    position: absolute;
+    top: 20px;
+    right: 12px;
+    padding: 12px 16px;
+    background: rgba(9,27,36,.78);
+    border: 1px solid rgba(84,201,223,.24);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    pointer-events: none;
+}
+
+.visual-label small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.visual-label strong {
+    font-size: 14px;
+    color: var(--green);
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #a9c3c9;
+    font-size: 10px;
+    letter-spacing: 1px;
+    background: rgba(8,23,31,.75);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 15px;
+}
+
+.visual-caption span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 7px;
+    box-shadow: 0 0 8px var(--green);
+}
+
+.content {
+    padding: 65px 0 75px;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    font-weight: 900;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #10212d, #0b1722);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.15);
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.map-info {
+    padding: 13px 15px;
+    background: #0a1823;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 13px;
+}
+
+.map-info h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.map-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+.map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.map-btn {
+    background: #142936;
+    border: 1px solid #2b4653;
+    color: #c8d7df;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.map-btn:hover,
+.map-btn.active {
+    background: #1c5b60;
+    border-color: #4caaa2;
+    color: white;
+}
+
+#googleMap {
+    width: 100%;
+    height: 490px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: #101d27;
+}
+
+.map-status {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 11px;
+}
+
+.details {
+    display: none;
+    margin-top: 25px;
+    padding: 23px;
+    background: #0a1823;
+    border: 1px solid rgba(121,220,162,.2);
+    border-radius: 13px;
+}
+
+.property-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.property-header h5 {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.demo-badge {
+    background: rgba(214,170,82,.12);
+    color: #e6c47f;
+    border: 1px solid rgba(214,170,82,.2);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.detail-item {
+    height: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #10212c;
+    margin-bottom: 12px;
+}
+
+.detail-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+.detail-item strong {
+    color: #f0f6f8;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#dValue { color: var(--green); }
+#dType { color: var(--cyan); }
+
+.demo-notice {
+    color: #899eaa;
+    font-size: 10px;
+    line-height: 1.7;
+    padding: 12px;
+    border-radius: 8px;
+    background: #10212c;
+    margin: 12px 0 0;
+}
+
+footer {
+    background: #040b12;
+    border-top: 1px solid var(--border);
+    padding: 22px 0;
+    text-align: center;
+    color: #748995;
+    font-size: 10px;
+}
+
+@media(max-width:991px) {
+    .visual-area { height: 430px; }
+    .hero { padding-top: 45px; }
+}
+
+@media(max-width:767px) {
+    .navbar .nav-link { margin-left: 12px; }
+    .hero { padding: 45px 0 25px; }
+    .visual-area { height: 340px; }
+    .search-panel { padding: 18px; }
+    .content { padding: 45px 0; }
+    #googleMap { height: 390px; }
+    .section-heading h2 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+    <a class="brand" href="/">TERRA <span>VISTA.</span></a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link active" href="/explorer">Land Explorer</a>
+            <a class="nav-link" href="/farm-ai">AI Assistant</a>
+        </div>
+    </div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<div class="row align-items-center">
+
+    <div class="col-lg-5">
+        <div class="hero-content">
+
+            <div class="eyebrow">Digital Land Intelligence</div>
+
+            <h1>
+                Discover<br>
+                Your <span>Land.</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore land records, select your location and
+                discover property information through an
+                interactive land intelligence platform.
+            </p>
+
+            <div class="search-panel">
+
+                <div class="search-heading">⌖ &nbsp; Find Your Land</div>
+
+                <div class="row g-3">
+
+                    <div class="col-6">
+                        <label class="form-label">STATE</label>
+                        <select id="stateInput" class="form-select">
+                            <option value="">Select State</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">DISTRICT</label>
+                        <select id="districtInput" class="form-select" disabled>
+                            <option value="">Select District</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">MANDAL</label>
+                        <select id="mandalInput" class="form-select" disabled>
+                            <option value="">Select Mandal</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">VILLAGE</label>
+                        <select id="villageInput" class="form-select" disabled>
+                            <option value="">Select Village</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">SURVEY NUMBER</label>
+                        <input type="text" id="surveyInput"
+                               class="form-control"
+                               placeholder="Example: 103/1"
+                               disabled>
+                    </div>
+
+                    <div class="col-12">
+                        <button class="btn-search" id="searchButton"
+                                onclick="searchLand()" disabled>
+                            SEARCH LAND &nbsp; →
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="searchMessage" class="message">
+                    Select your state to continue.
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="visual-area">
+
+            <canvas id="landCanvas"></canvas>
+
+            <div class="visual-label">
+                <small>LAND VISUALIZATION</small>
+                <strong>3D TERRAIN</strong>
+            </div>
+
+            <div class="visual-caption">
+                <span></span> INTERACTIVE LAND MODEL
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</div>
+</section>
+
+<main class="content">
+<div class="container">
+
+    <div class="section-heading">
+        <div class="eyebrow">Explore Your Location</div>
+        <h2>Real World Map</h2>
+        <p>Explore selected locations through Google Maps.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="map-info">
+            <h3 id="mapTitle">INDIA</h3>
+            <p id="mapDescription">
+                Select your state, district, mandal and village to explore your location.
+            </p>
+        </div>
+
+        <div class="map-controls">
+            <button class="map-btn active"
+                    onclick="changeMapType('roadmap', this)">Normal</button>
+
+            <button class="map-btn"
+                    onclick="changeMapType('satellite', this)">Satellite</button>
+
+            <button class="map-btn"
+                    onclick="changeMapType('hybrid', this)">Hybrid</button>
+
+            <button class="map-btn"
+                    onclick="changeMapType('terrain', this)">Terrain</button>
+
+            <button class="map-btn"
+                    onclick="goToSailada()">Go to Sailada</button>
+        </div>
+
+        <div id="googleMap">
+            <p style="padding:25px;color:#91a5b2;">
+                Loading Google Maps...
+            </p>
+        </div>
+
+        <div class="map-status" id="mapStatus">
+            Connecting to Google Maps...
+        </div>
+
+        <div class="details" id="landDetails">
+
+            <div class="property-header">
+                <h5>Property Information</h5>
+                <span class="demo-badge">DEMO PROPERTY</span>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <span>Survey Number</span>
+                        <strong id="dSurvey"></strong>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <span>Owner Name (Demo)</span>
+                        <strong id="dOwner"></strong>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <span>Village</span>
+                        <strong id="dVillage"></strong>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <span>Mandal</span>
+                        <strong id="dMandal"></strong>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <span>District</span>
+                        <strong id="dDistrict"></strong>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <span>Land Type</span>
+                        <strong id="dType"></strong>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <span>Area</span>
+                        <strong id="dArea"></strong>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <span>Estimated Value (Demo)</span>
+                        <strong id="dValue"></strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="demo-notice">
+                Demo information only. Owner names, survey numbers,
+                land areas and estimated values are illustrative records,
+                not verified government land records. Individual parcel
+                boundaries require verified survey coordinates.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 TERRA VISTA | Digital Land Intelligence Platform
+        <br>
+        Demo property information — not official government land records.
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script>
+/* =========================================
+   3D LAND MODEL
+========================================= */
+
+(function () {
+
+    const canvas = document.getElementById("landCanvas");
+
+    if (!window.THREE || !canvas) return;
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        38,
+        1,
+        0.1,
+        100
+    );
+
+    camera.position.set(0, 4.4, 8.5);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+
+    const sun = new THREE.DirectionalLight(0xe5ffe9, 2.2);
+    sun.position.set(-4, 8, 5);
+    sun.castShadow = true;
+    scene.add(sun);
+
+    const greenLight = new THREE.PointLight(0x65dca0, 25);
+    greenLight.position.set(3, 2, 3);
+    scene.add(greenLight);
+
+    const landGroup = new THREE.Group();
+    scene.add(landGroup);
+
+    const soilMaterial = new THREE.MeshStandardMaterial({
+        color: 0x594735,
+        roughness: 0.95
+    });
+
+    const soil = new THREE.Mesh(
+        new THREE.BoxGeometry(4.5, 0.55, 3.4),
+        soilMaterial
+    );
+
+    soil.position.y = -0.18;
+    soil.receiveShadow = true;
+    soil.castShadow = true;
+    landGroup.add(soil);
+
+    const grassMaterial = new THREE.MeshStandardMaterial({
+        color: 0x477b4d,
+        roughness: 0.9
+    });
+
+    const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.42, 3.32, 30, 24),
+        grassMaterial
+    );
+
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = 0.105;
+    ground.receiveShadow = true;
+    landGroup.add(ground);
+
+    /* FIELD DIVISION LINES */
+
+    const fieldMaterial = new THREE.LineBasicMaterial({
+        color: 0xaccb8d,
+        transparent: true,
+        opacity: 0.65
+    });
+
+    function addLine(points, material) {
+        const geometry = new THREE.BufferGeometry().setFromPoints(
+            points.map(p => new THREE.Vector3(p[0], p[1], p[2]))
+        );
+
+        const line = new THREE.Line(geometry, material);
+        landGroup.add(line);
+    }
+
+    addLine([
+        [-1.35, 0.12, -1.65],
+        [-1.35, 0.12, 1.65]
+    ], fieldMaterial);
+
+    addLine([
+        [-0.1, 0.12, -1.65],
+        [-0.1, 0.12, 1.65]
+    ], fieldMaterial);
+
+    addLine([
+        [1.05, 0.12, -1.65],
+        [1.05, 0.12, 1.65]
+    ], fieldMaterial);
+
+    addLine([
+        [-2.2, 0.12, 0],
+        [2.2, 0.12, 0]
+    ], fieldMaterial);
+
+    /* OUTER LAND BOUNDARY */
+
+    const boundaryPoints = [
+        [-2.24, 0.16, -1.69],
+        [2.24, 0.16, -1.69],
+        [2.24, 0.16, 1.69],
+        [-2.24, 0.16, 1.69],
+        [-2.24, 0.16, -1.69]
+    ].map(p => new THREE.Vector3(p[0], p[1], p[2]));
+
+    const boundaryGeometry = new THREE.BufferGeometry().setFromPoints(
+        boundaryPoints
+    );
+
+    const boundaryMaterial = new THREE.LineBasicMaterial({
+        color: 0x7ce8c0
+    });
+
+    const boundary = new THREE.Line(
+        boundaryGeometry,
+        boundaryMaterial
+    );
+
+    landGroup.add(boundary);
+
+    /* BOUNDARY CORNER MARKERS */
+
+    const markerMaterial = new THREE.MeshBasicMaterial({
+        color: 0x7ce8c0
+    });
+
+    const markerGeometry = new THREE.SphereGeometry(0.065, 16, 16);
+
+    const corners = [
+        [-2.24, 0.19, -1.69],
+        [2.24, 0.19, -1.69],
+        [2.24, 0.19, 1.69],
+        [-2.24, 0.19, 1.69]
+    ];
+
+    const markers = [];
+
+    corners.forEach(position => {
+        const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+        marker.position.set(...position);
+        landGroup.add(marker);
+        markers.push(marker);
+    });
+
+    /* SMALL FARMHOUSE */
+
+    const house = new THREE.Group();
+
+    const houseBase = new THREE.Mesh(
+        new THREE.BoxGeometry(0.65, 0.45, 0.55),
+        new THREE.MeshStandardMaterial({
+            color: 0xd9cbb0,
+            roughness: 0.9
+        })
+    );
+
+    houseBase.position.y = 0.37;
+    houseBase.castShadow = true;
+    house.add(houseBase);
+
+    const roof = new THREE.Mesh(
+        new THREE.ConeGeometry(0.52, 0.34, 4),
+        new THREE.MeshStandardMaterial({
+            color: 0x805d45,
+            roughness: 0.9
+        })
+    );
+
+    roof.rotation.y = Math.PI / 4;
+    roof.position.y = 0.76;
+    roof.scale.set(1, 0.7, 0.8);
+    house.add(roof);
+
+    house.position.set(0.55, 0.13, -0.48);
+    landGroup.add(house);
+
+    /* TREES */
+
+    const treeMaterial = new THREE.MeshStandardMaterial({
+        color: 0x315d3b,
+        roughness: 1
+    });
+
+    const trunkMaterial = new THREE.MeshStandardMaterial({
+        color: 0x684b32
+    });
+
+    function addTree(x, z, scale) {
+
+        const tree = new THREE.Group();
+
+        const trunk = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.045, 0.07, 0.32, 8),
+            trunkMaterial
+        );
+
+        trunk.position.y = 0.16;
+        tree.add(trunk);
+
+        const leaves = new THREE.Mesh(
+            new THREE.ConeGeometry(0.22, 0.65, 9),
+            treeMaterial
+        );
+
+        leaves.position.y = 0.57;
+        leaves.castShadow = true;
+        tree.add(leaves);
+
+        tree.position.set(x, 0.12, z);
+        tree.scale.setScalar(scale);
+
+        landGroup.add(tree);
+    }
+
+    addTree(-1.8, -1.15, 1);
+    addTree(-1.85, 0.8, 0.85);
+    addTree(1.85, 1.2, 0.9);
+    addTree(1.8, -1.25, 0.8);
+    addTree(0.95, 0.95, 0.7);
+    addTree(-0.85, -0.8, 0.65);
+
+    /* ORBITAL SCAN RINGS */
+
+    const scanGroup = new THREE.Group();
+    scene.add(scanGroup);
+
+    const ringMaterial = new THREE.MeshBasicMaterial({
+        color: 0x54c9df,
+        transparent: true,
+        opacity: 0.38,
+        side: THREE.DoubleSide
+    });
+
+    const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.8, 0.012, 8, 120),
+        ringMaterial
+    );
+
+    ring1.rotation.x = Math.PI / 2;
+    ring1.position.y = -0.9;
+    scanGroup.add(ring1);
+
+    const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(3.1, 0.008, 8, 120),
+        new THREE.MeshBasicMaterial({
+            color: 0x79dca2,
+            transparent: true,
+            opacity: 0.22
+        })
+    );
+
+    ring2.rotation.x = Math.PI / 2;
+    ring2.position.y = -0.92;
+    scanGroup.add(ring2);
+
+    /* VERTICAL SCANNING LIGHT */
+
+    const scanBeam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.02, 0.8, 3.2, 32, 1, true),
+        new THREE.MeshBasicMaterial({
+            color: 0x54c9df,
+            transparent: true,
+            opacity: 0.075,
+            side: THREE.DoubleSide
+        })
+    );
+
+    scanBeam.position.set(0, 1.8, 0);
+    landGroup.add(scanBeam);
+
+    /* FLOATING LOCATION MARKER */
+
+    const pin = new THREE.Group();
+
+    const pinStem = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.035, 0.035, 0.45, 12),
+        new THREE.MeshBasicMaterial({ color: 0x7ce8c0 })
+    );
+
+    pinStem.position.y = 0.22;
+    pin.add(pinStem);
+
+    const pinTop = new THREE.Mesh(
+        new THREE.SphereGeometry(0.13, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0x7ce8c0 })
+    );
+
+    pinTop.position.y = 0.49;
+    pin.add(pinTop);
+
+    pin.position.set(-0.6, 0.15, 0.1);
+    landGroup.add(pin);
+
+    /* PARTICLES */
+
+    const particles = new THREE.Group();
+    scene.add(particles);
+
+    for (let i = 0; i < 55; i++) {
+
+        const dot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.012, 8, 8),
+            new THREE.MeshBasicMaterial({
+                color: i % 2 === 0 ? 0x79dca2 : 0x54c9df,
+                transparent: true,
+                opacity: 0.5
+            })
+        );
+
+        dot.position.set(
+            (Math.random() - 0.5) * 7,
+            Math.random() * 3,
+            (Math.random() - 0.5) * 5
+        );
+
+        particles.add(dot);
+    }
+
+    /* ANIMATION */
+
+    const clock = new THREE.Clock();
+
+    function resize() {
+
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+
+        if (!width || !height) return;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+    }
+
+    window.addEventListener("resize", resize);
+
+    function animate() {
+
+        requestAnimationFrame(animate);
+
+        const time = clock.getElapsedTime();
+
+        landGroup.rotation.y = Math.sin(time * 0.22) * 0.13;
+        landGroup.position.y = Math.sin(time * 0.8) * 0.07;
+
+        ring1.rotation.z += 0.002;
+        ring2.rotation.z -= 0.0015;
+
+        pin.position.y = 0.15 + Math.sin(time * 1.8) * 0.07;
+
+        markers.forEach((marker, index) => {
+            marker.scale.setScalar(
+                1 + Math.sin(time * 2 + index) * 0.12
+            );
+        });
+
+        particles.children.forEach((dot, index) => {
+            dot.position.y += 0.0015;
+
+            if (dot.position.y > 3.5) {
+                dot.position.y = -1;
+            }
+        });
+
+        renderer.render(scene, camera);
+    }
+
+    resize();
+    animate();
+
+})();
+
+
+/* =========================================
+   LOCATION AND LAND SEARCH
+========================================= */
+
+const SAILADA = {
+    lat: 18.61785,
+    lng: 84.3389322
+};
+
+let map;
+let villageMarker;
+let infoWindow;
+let lastGeocodedAddress = "";
+
+const getElement = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const stateInput = getElement("stateInput");
+    const districtInput = getElement("districtInput");
+    const mandalInput = getElement("mandalInput");
+    const villageInput = getElement("villageInput");
+    const surveyInput = getElement("surveyInput");
+    const searchButton = getElement("searchButton");
+    const searchMessage = getElement("searchMessage");
+
+    const requiredElements = [
+        stateInput,
+        districtInput,
+        mandalInput,
+        villageInput,
+        surveyInput,
+        searchButton,
+        searchMessage,
+        getElement("googleMap"),
+        getElement("landDetails")
+    ];
+
+    if (requiredElements.some(element => element === null)) {
+        console.error("TERRA VISTA: Required HTML element is missing.");
+        return;
+    }
+
+    function resetSelect(select, placeholder) {
+
+        select.innerHTML = "";
+
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = placeholder;
+
+        select.appendChild(option);
+        select.value = "";
+    }
+
+    function resetLandSearch() {
+
+        surveyInput.value = "";
+        surveyInput.disabled = true;
+        searchButton.disabled = true;
+
+        getElement("landDetails").style.display = "none";
+    }
+
+    function selectedText(select) {
+
+        if (!select.value || select.selectedIndex < 0) {
+            return "";
+        }
+
+        return select.options[select.selectedIndex].text;
+    }
+
+    /* LOAD DISTRICTS */
+
+    async function loadDistricts() {
+
+        resetSelect(districtInput, "Loading Districts...");
+        districtInput.disabled = true;
+
+        try {
+
+            const response = await fetch("/api/locations/districts");
+
+            if (!response.ok) {
+                throw new Error("District loading failed");
+            }
+
+            const districts = await response.json();
+
+            resetSelect(districtInput, "Select District");
+
+            districts.forEach(district => {
+
+                const option = document.createElement("option");
+
+                option.value = district.districtCode;
+                option.textContent = district.districtNameEnglish;
+
+                districtInput.appendChild(option);
+            });
+
+            districtInput.disabled = false;
+            searchMessage.textContent = "Select your district.";
+
+        } catch (error) {
+
+            resetSelect(districtInput, "District loading failed");
+            searchMessage.textContent = "Unable to load districts.";
+
+            console.error(error);
+        }
+    }
+
+    /* LOAD MANDALS */
+
+    async function loadMandals(districtCode) {
+
+        resetSelect(mandalInput, "Loading Mandals...");
+        mandalInput.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                "/api/locations/mandals?districtCode=" +
+                encodeURIComponent(districtCode)
+            );
+
+            if (!response.ok) {
+                throw new Error("Mandal loading failed");
+            }
+
+            const mandals = await response.json();
+
+            resetSelect(mandalInput, "Select Mandal");
+
+            mandals.forEach(mandal => {
+
+                const option = document.createElement("option");
+
+                option.value = mandal.subdistrictCode;
+                option.textContent = mandal.subdistrictNameEnglish;
+
+                mandalInput.appendChild(option);
+            });
+
+            mandalInput.disabled = false;
+            searchMessage.textContent = "Select your mandal.";
+
+        } catch (error) {
+
+            resetSelect(mandalInput, "Mandal loading failed");
+            searchMessage.textContent = "Unable to load mandals.";
+
+            console.error(error);
+        }
+    }
+
+    /* LOAD VILLAGES */
+
+    async function loadVillages(subdistrictCode) {
+
+        resetSelect(villageInput, "Loading Villages...");
+        villageInput.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                "/api/locations/villages?subdistrictCode=" +
+                encodeURIComponent(subdistrictCode)
+            );
+
+            if (!response.ok) {
+                throw new Error("Village loading failed");
+            }
+
+            const villages = await response.json();
+
+            resetSelect(villageInput, "Select Revenue Village");
+
+            villages.forEach(village => {
+
+                const option = document.createElement("option");
+
+                option.value = village.villageCode;
+                option.textContent = village.villageNameEnglish;
+
+                villageInput.appendChild(option);
+            });
+
+            villageInput.disabled = false;
+            searchMessage.textContent = "Select your revenue village.";
+
+        } catch (error) {
+
+            resetSelect(villageInput, "Village loading failed");
+            searchMessage.textContent = "Unable to load villages.";
+
+            console.error(error);
+        }
+    }
+
+    /* LOCATION ADDRESS */
+
+    function getLocationAddress() {
+
+        const parts = [];
+
+        if (villageInput.value) {
+            parts.push(selectedText(villageInput));
+        }
+
+        if (mandalInput.value) {
+            parts.push(selectedText(mandalInput));
+        }
+
+        if (districtInput.value) {
+            parts.push(selectedText(districtInput));
+        }
+
+        parts.push("Andhra Pradesh", "India");
+
+        return parts.join(", ");
+    }
+
+    /* MOVE MAP */
+
+    async function moveMapToSelectedLocation() {
+
+        if (!map || !districtInput.value) return;
+
+        const address = getLocationAddress();
+
+        if (address === lastGeocodedAddress) return;
+
+        lastGeocodedAddress = address;
+
+        getElement("mapStatus").textContent =
+            "Finding selected village...";
+
+        try {
+
+            const url =
+                "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" +
+                encodeURIComponent(address);
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Location search failed");
+            }
+
+            const results = await response.json();
+
+            if (!results.length) {
+                throw new Error("Village not found");
+            }
+
+            const position = {
+                lat: parseFloat(results[0].lat),
+                lng: parseFloat(results[0].lon)
+            };
+
+            map.panTo(position);
+            map.setZoom(14);
+
+            if (!villageMarker) {
+
+                villageMarker = new google.maps.Marker({
+                    position: position,
+                    map: map,
+                    title: address
+                });
+
+            } else {
+
+                villageMarker.setPosition(position);
+                villageMarker.setMap(map);
+                villageMarker.setTitle(address);
+            }
+
+            getElement("mapTitle").textContent =
+                selectedText(villageInput).toUpperCase();
+
+            getElement("mapDescription").textContent = address;
+
+            infoWindow.setContent(`
+                <div style="color:#172033;padding:10px;">
+                    <strong>${escapeHTML(selectedText(villageInput))}</strong>
+                    <p>${escapeHTML(address)}</p>
+                </div>
+            `);
+
+            infoWindow.open(map, villageMarker);
+
+            getElement("mapStatus").textContent =
+                "Village displayed successfully.";
+
+        } catch (error) {
+
+            lastGeocodedAddress = "";
+
+            getElement("mapStatus").textContent =
+                "Unable to find this village.";
+
+            console.error(error);
+        }
+    }
+
+    /* STATE CHANGE */
+
+    stateInput.addEventListener("change", async function () {
+
+        resetSelect(districtInput, "Select District");
+        resetSelect(mandalInput, "Select Mandal");
+        resetSelect(villageInput, "Select Revenue Village");
+
+        districtInput.disabled = true;
+        mandalInput.disabled = true;
+        villageInput.disabled = true;
+
+        resetLandSearch();
+        lastGeocodedAddress = "";
+
+        if (this.value === "Andhra Pradesh") {
+
+            await loadDistricts();
+
+        } else {
+
+            searchMessage.textContent =
+                "Select Andhra Pradesh to continue.";
+        }
+    });
+
+    /* DISTRICT CHANGE */
+
+    districtInput.addEventListener("change", async function () {
+
+        resetSelect(mandalInput, "Select Mandal");
+        resetSelect(villageInput, "Select Revenue Village");
+
+        mandalInput.disabled = true;
+        villageInput.disabled = true;
+
+        resetLandSearch();
+        lastGeocodedAddress = "";
+
+        if (this.value) {
+
+            await loadMandals(this.value);
+            moveMapToSelectedLocation();
+        }
+    });
+
+    /* MANDAL CHANGE */
+
+    mandalInput.addEventListener("change", async function () {
+
+        resetSelect(villageInput, "Select Revenue Village");
+        villageInput.disabled = true;
+
+        resetLandSearch();
+        lastGeocodedAddress = "";
+
+        if (this.value) {
+
+            await loadVillages(this.value);
+            moveMapToSelectedLocation();
+        }
+    });
+
+    /* VILLAGE CHANGE */
+
+    villageInput.addEventListener("change", function () {
+
+        resetLandSearch();
+        lastGeocodedAddress = "";
+
+        if (!this.value) {
+
+            searchMessage.textContent =
+                "Select your revenue village.";
+
+            return;
+        }
+
+        surveyInput.disabled = false;
+        searchButton.disabled = false;
+
+        searchMessage.textContent =
+            "Location selected. Enter your survey number.";
+
+        moveMapToSelectedLocation();
+    });
+
+    /* SEARCH LAND */
+
+    window.searchLand = async function () {
+
+        const surveyNumber = surveyInput.value.trim();
+
+        if (!villageInput.value || !surveyNumber) {
+
+            searchMessage.textContent =
+                "Select a location and enter a survey number.";
+
+            return;
+        }
+
+        searchButton.disabled = true;
+        searchMessage.textContent = "Searching for your land...";
+
+        try {
+
+            const response = await fetch(
+                "/api/lands/search?surveyNumber=" +
+                encodeURIComponent(surveyNumber)
+            );
+
+            if (!response.ok) {
+                throw new Error("Land not found");
+            }
+
+            const land = await response.json();
+
+            const village = selectedText(villageInput);
+            const mandal = selectedText(mandalInput);
+            const district = selectedText(districtInput);
+
+            if (
+                !land ||
+                !land.id ||
+                !land.village ||
+                !land.mandal ||
+                !land.district ||
+                land.village.toLowerCase() !== village.toLowerCase() ||
+                land.mandal.toLowerCase() !== mandal.toLowerCase() ||
+                land.district.toLowerCase() !== district.toLowerCase()
+            ) {
+                throw new Error("No matching land record");
+            }
+
+            displayLand(land);
+
+            searchMessage.textContent =
+                "Property found successfully!";
+
+        } catch (error) {
+
+            getElement("landDetails").style.display = "none";
+
+            searchMessage.textContent =
+                "No matching land record found for " + surveyNumber + ".";
+
+            console.error(error);
+
+        } finally {
+
+            searchButton.disabled = false;
+        }
+    };
+
+    /* DISPLAY PROPERTY */
+
+    function displayLand(land) {
+
+        getElement("landDetails").style.display = "block";
+
+        getElement("dSurvey").textContent = land.surveyNumber;
+        getElement("dOwner").textContent = land.ownerName;
+        getElement("dVillage").textContent = land.village;
+        getElement("dMandal").textContent = land.mandal;
+        getElement("dDistrict").textContent = land.district;
+        getElement("dType").textContent = land.landType;
+        getElement("dArea").textContent = land.areaInAcres + " acres";
+
+        getElement("dValue").textContent =
+            "₹" + Number(land.estimatedValue).toLocaleString("en-IN");
+
+        getElement("mapTitle").textContent =
+            "Survey No: " + land.surveyNumber;
+
+        getElement("mapDescription").textContent =
+            land.village + ", " + land.mandal + ", " + land.district;
+
+        if (map && villageMarker && infoWindow) {
+
+            infoWindow.setContent(`
+                <div style="padding:12px;color:#172033;min-width:210px;">
+                    <strong>TERRA VISTA</strong>
+                    <p><b>Survey No:</b> ${escapeHTML(land.surveyNumber)}</p>
+                    <p><b>Village:</b> ${escapeHTML(land.village)}</p>
+                    <p><b>Mandal:</b> ${escapeHTML(land.mandal)}</p>
+                    <small>
+                        Demo record only. This marker represents the
+                        approximate village location, not the exact parcel.
+                    </small>
+                </div>
+            `);
+
+            infoWindow.open(map, villageMarker);
+
+        } else {
+
+            moveMapToSelectedLocation();
+        }
+
+        getElement("mapStatus").textContent =
+            "Demo property found. Verified parcel coordinates are not available.";
+
+        getElement("landDetails").scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+
+    /* ENTER KEY */
+
+    surveyInput.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter" && !searchButton.disabled) {
+            window.searchLand();
+        }
+    });
+
+    /* MAP TYPE */
+
+    window.changeMapType = function (type, button) {
+
+        if (!map) return;
+
+        map.setMapTypeId(type);
+
+        document.querySelectorAll(".map-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        if (button) {
+            button.classList.add("active");
+        }
+    };
+
+    /* SAILADA BUTTON */
+
+    window.goToSailada = function () {
+
+        if (!map) return;
+
+        map.panTo(SAILADA);
+        map.setZoom(16);
+
+        if (!villageMarker) {
+
+            villageMarker = new google.maps.Marker({
+                position: SAILADA,
+                map: map,
+                title: "Sailada Reference Location"
+            });
+
+        } else {
+
+            villageMarker.setPosition(SAILADA);
+            villageMarker.setMap(map);
+            villageMarker.setTitle("Sailada Reference Location");
+        }
+
+        infoWindow.setContent(`
+            <div style="padding:12px;color:#172033;">
+                <strong>Sailada Reference Location</strong>
+                <p>Nandigam, Srikakulam, Andhra Pradesh.</p>
+                <small>Illustrative reference location only.</small>
+            </div>
+        `);
+
+        infoWindow.open(map, villageMarker);
+
+        getElement("mapStatus").textContent =
+            "Showing Sailada reference location.";
+    };
+
+});
+
+
+/* =========================================
+   GOOGLE MAP INITIALIZATION
+========================================= */
+
+window.initMap = function () {
+
+    map = new google.maps.Map(
+        getElement("googleMap"),
+        {
+            center: {
+                lat: 20.5937,
+                lng: 78.9629
+            },
+            zoom: 5,
+            mapTypeId: "roadmap",
+            mapTypeControl: false,
+            streetViewControl: true,
+            fullscreenControl: true,
+            zoomControl: true,
+            gestureHandling: "greedy"
+        }
+    );
+
+    infoWindow = new google.maps.InfoWindow();
+
+    getElement("mapStatus").textContent =
+        "Google Maps connected successfully.";
+};
+
+
+/* GOOGLE MAP AUTHENTICATION ERROR */
+
+window.gm_authFailure = function () {
+
+    const status = getElement("mapStatus");
+    const mapElement = getElement("googleMap");
+
+    if (status) {
+        status.textContent =
+            "Google Maps authentication failed. Check your API key.";
+    }
+
+    if (mapElement) {
+        mapElement.innerHTML =
+            '<p style="padding:25px;color:#ff7777;">Google Maps authentication failed. Check your API key.</p>';
+    }
+};
+
+</script>
+
+<!-- Replace YOUR_GOOGLE_MAPS_API_KEY with your existing key -->
+<script th:src="@{https://maps.googleapis.com/maps/api/js(key=${google.maps.api.key},callback=initMap,loading=async)}" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
